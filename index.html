@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kvss Hostel </title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <!-- LOGIN -->
+  <section id="loginPage" class="view active">
+    <h1 class="glow-text">🍱 Kvss Hostel </h1>
+    <div class="form-card glass">
+      <select id="loginRole">
+        <option value="student">Student Portal</option>
+        <option value="warden">Warden Portal</option>
+      </select>
+
+      <input type="text" id="username"
+             placeholder="Username / Roll No"
+             autocomplete="off" autocapitalize="none">
+      <input type="password" id="password"
+             placeholder="Password"
+             autocomplete="new-password">
+
+      <button onclick="handleLogin()" class="btn-main">Login</button>
+      <p id="loginError" class="error-msg"></p>
+
+      <hr>
+      <p>New Student? <span class="link-text" onclick="showView('signupPage')">Sign Up Here</span></p>
+    </div>
+  </section>
+
+  <!-- SIGNUP -->
+  <section id="signupPage" class="view">
+    <h2>Register Account</h2>
+    <div class="form-card glass">
+      <select id="signupRole" onchange="toggleWardenSelect()">
+        <option value="student">Register as Student</option>
+        <option value="warden">Register as Warden</option>
+      </select>
+      <input type="text" id="regRollNo" placeholder="Roll Number">
+      <input type="text" id="regName" placeholder="Full Name">
+      <input type="text" id="regUser" placeholder="Create Username">
+      <input type="password" id="regPass" placeholder="Create Password" autocomplete="new-password">
+
+      <div id="wardenSelectContainer">
+        <label>Assigned Warden:</label>
+        <select id="assignWardenId"></select>
+      </div>
+
+      <button onclick="handleSignup()" class="btn-main">Create Account</button>
+      <button onclick="showView('loginPage')" class="btn-outline">Back to Login</button>
+    </div>
+  </section>
+
+  <!-- STUDENT APP -->
+  <section id="studentApp" class="view">
+    <div class="header-flex">
+      <h2>Hi, <span id="studentNameDisplay"></span> 👋</h2>
+      <button onclick="logout()" class="btn-outline">Logout</button>
+    </div>
+
+    <div class="card glass">
+      <h3>📅 Today’s Mess Status</h3>
+
+      <label>Status:</label>
+      <select id="attendanceStatus" onchange="toggleMealOptions()">
+        <option value="clg">Full Day (Tiffin, Lunch, Dinner)</option>
+        <option value="half">Half Day (No Morning Tiffin)</option>
+        <option value="absent">Absent (Need Letter + Proof)</option>
+      </select>
+
+      <div id="mealSelectionSection" class="info-box">
+        <p id="mealDisplayNote">🍽 Default meals set automatically.</p>
+      </div>
+
+      <div id="leaveProofSection" class="info-box" style="display:none;">
+        <textarea id="leaveLetter" placeholder="Reason for absence..."></textarea>
+        <input type="file" id="absentProof" accept="video/*,image/*">
+      </div>
+
+      <button id="submitBtn" onclick="submitDailyStatus()" class="btn-success">
+        Submit Today’s Status
+      </button>
+    </div>
+
+    <div class="card glass">
+      <h3>📊 This Month Summary</h3>
+      <button onclick="showStudentMonthly()" class="btn-outline">View My Monthly Mess</button>
+      <div id="studentMonthlyBox"></div>
+    </div>
+
+    <div class="card glass">
+      <h3>📱 My Mess QR</h3>
+      <p>Share this QR with warden for quick mess verification. ✨</p>
+      <div id="studentQR"></div>
+      <button onclick="generateMyQR()" class="btn-outline">Generate / Refresh QR</button>
+    </div>
+  </section>
+
+  <!-- WARDEN APP -->
+  <section id="wardenApp" class="view">
+    <div class="header-flex">
+      <h2>Warden Dashboard 🧑‍🏫</h2>
+      <div>
+        <button onclick="logout()" class="btn-outline">Logout</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card blue">Full Day 🍱<h2 id="statClg">0</h2></div>
+      <div class="stat-card orange">Half Day 🌞<h2 id="statHalf">0</h2></div>
+      <div class="stat-card green">Absent ❌<h2 id="statAbsent">0</h2></div>
+    </div>
+
+    <div class="table-container glass">
+      <h3>Today Log: <span id="todayDisplay"></span></h3>
+      <input type="text" id="searchBar" placeholder="Search Roll No..." onkeyup="filterTable()">
+      <table>
+        <thead>
+        <tr>
+          <th>Roll</th><th>Name</th><th>Status</th>
+          <th>Tiffin</th><th>Lunch</th><th>Dinner</th>
+          <th>Proof</th><th>Monthly</th>
+        </tr>
+        </thead>
+        <tbody id="wardenData"></tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<!-- MODAL -->
+<div id="mainModal" class="modal">
+  <div class="modal-content glass">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+    <div id="modalMedia"></div>
+  </div>
+</div>
+
+<!-- QR library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script> <!-- [web:62][web:57] -->
+
+<!-- APP -->
+<script type="module" src="app.js"></script>
+</body>
+</html>
